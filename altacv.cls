@@ -123,7 +123,6 @@
 \usetikzlibrary{arrows}
 \RequirePackage[skins]{tcolorbox}
 \RequirePackage[inline]{enumitem}
-\setlist{leftmargin=*,labelsep=0.5em,nosep,itemsep=0.25\baselineskip,after=\vspace{0.25\baselineskip}}
 \setlist[itemize]{label=\cvItemMarker}
 \RequirePackage{graphicx}
 \RequirePackage{trimclip}
@@ -132,7 +131,6 @@
 \RequirePackage{changepage}
 
 \setlength{\parindent}{0pt}
-\newcommand{\divider}{\textcolor{body!30}{\hdashrule{\linewidth}{0.6pt}{0.5ex}}\medskip}
 
 \newenvironment{fullwidth}{%
   \begin{adjustwidth}{}{\dimexpr-\marginparwidth-\marginparsep\relax}}
@@ -284,80 +282,11 @@
 \newcommand{\cvsectionfont}{\LARGE\bfseries}
 \newcommand{\cvsubsectionfont}{\large\bfseries}
 
-\newcommand{\makecvheader}{%
-  \begingroup
-    \altacv@left@photos\hfill%
-    \begin{minipage}{\dimexpr\linewidth-\altacv@photos@width}%
-    \raggedright%
-    {\namefont\color{name}\MakeUppercase{\@name}\par}
-    \medskip
-    {\taglinefont\color{tagline}\@tagline\par}
-    \medskip
-    {\personalinfofont\@personalinfo\par}
-    \end{minipage}\hfill%
-    \altacv@right@photos\par%
-  \endgroup\medskip
-}
-
 \renewenvironment{quote}{\color{accent}\itshape\large}{\par}
-
-\newcommand{\cvsection}[2][]{%
-  \nointerlineskip\bigskip%  %% bugfix in v1.6.2
-  \ifstrequal{#1}{}{}{\marginpar{\vspace*{\dimexpr1pt-\baselineskip}\raggedright\input{#1}}}%
-  {\color{heading}\cvsectionfont\MakeUppercase{#2}}\\[-1ex]%
-  {\color{headingrule}\rule{\linewidth}{2pt}\par}\medskip
-}
 
 \newcommand{\cvsubsection}[1]{%
   \smallskip%
   {\color{subheading}\cvsubsectionfont{#1}\par}\medskip
-}
-
-% v1.1.4: fixes inconsistent font size
-% v1.7: adds accsupp ActualText for location and date markers
-\newcommand{\cvevent}[4]{%
-  {\large\color{emphasis}#1\par}
-  \smallskip\normalsize
-  \ifstrequal{#2}{}{}{
-  \textbf{\color{accent}#2}\par
-  \smallskip}
-  \ifstrequal{#3}{}{}{%
-    {\small\makebox[0.5\linewidth][l]%
-      {\BeginAccSupp{method=pdfstringdef,ActualText={\datename:}}\cvDateMarker\EndAccSupp{}%
-      ~#3}%
-    }}%
-  \ifstrequal{#4}{}{}{%
-    {\small\makebox[0.5\linewidth][l]%
-      {\BeginAccSupp{method=pdfstringdef,ActualText={\locationname:}}\cvLocationMarker\EndAccSupp{}%
-        ~#4}%
-    }}\par
-  \medskip\normalsize
-}
-
-% v1.7: adds accsupp for the icon as well
-\newcommand{\cvachievement}[3]{%
-  \begin{tabularx}{\linewidth}{@{}p{2em} @{\hspace{1ex}} >{\raggedright\arraybackslash}X@{}}
-  \multirow{2}{*}{\Large\color{accent}\BeginAccSupp{method=escape,ActualText={#1: }}#1\EndAccSupp{}} & \bfseries\textcolor{emphasis}{#2}\\
-  & #3
-  \end{tabularx}%
-  \smallskip
-}
-
-\newcommand{\cvtag}[1]{%
-  \tikz[baseline]\node[anchor=base,draw=body!30,rounded corners,inner xsep=1ex,inner ysep =0.75ex,text height=1.5ex,text depth=.25ex]{#1};
-}
-
-% v1.6: Use accsupp so that the actual numeric value is copied/pasted
-%       and also support 0.5, 1.5, 2.5, 3.5, 4.5
-\newcommand{\cvskill}[2]{%
-  \textcolor{emphasis}{\textbf{#1}}\hfill
-  \BeginAccSupp{method=plain,ActualText={#2}}
-  \foreach \x in {1,...,5}{%
-    \ifdimequal{\x pt - #2 pt}{0.5pt}%
-    {\clipbox*{0pt -0.25ex {.5\width} {\totalheight}}{\color{accent}\cvRatingMarker}%
-     \clipbox*{{.5\width} -0.25ex {\width} {\totalheight}}{\color{body!30}\cvRatingMarker}}
-    {\ifdimgreater{\x bp}{#2 bp}{\color{body!30}}{\color{accent}}\cvRatingMarker}%
-  }\EndAccSupp{}\par%
 }
 
 % Adapted from @Jake's answer at http://tex.stackexchange.com/a/82729/226
@@ -489,3 +418,143 @@
     \raggedright%
   }
 }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% Walla %%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \newcommand{\makecvheader}{%
+%   \begingroup
+%     \altacv@left@photos\hfill%
+%     \begin{minipage}{\dimexpr\linewidth-\altacv@photos@width}%
+%     \raggedright%
+%     {\namefont\color{name}\MakeUppercase{\@name}\par}
+%     \medskip
+%     {\taglinefont\color{tagline}\@tagline\par}
+%     \medskip
+%     {\personalinfofont\@personalinfo\par}
+%     \end{minipage}\hfill%
+%     \altacv@right@photos\par%
+%   \endgroup\medskip
+% }
+
+\newcommand{\makecvheader}{%
+  \begingroup
+    \begin{minipage}{\textwidth}%
+    \centering%
+    {\namefont\color{name}\MakeUppercase{\@name}\par}
+    \medskip
+    {\taglinefont\color{accent}\@tagline\par}
+    \medskip
+    {\personalinfofont\@personalinfo\par}
+    \end{minipage}\hfill%
+  \endgroup\medskip
+}
+
+% \setlength{\baselineskip}{0pt}
+% \setlength{\topskip}{0pt}
+% \setlength{\parskip}{0pt}
+
+\setlist{leftmargin=*,labelsep=0.5em,nosep,itemsep=0.1\baselineskip,after=\vspace{0.1\baselineskip}}
+
+% v1.1.4: fixes inconsistent font size
+% v1.7: adds accsupp ActualText for location and date markers
+% \newcommand{\cvevent}[4]{%
+%   {\large\color{emphasis}#1\par}
+%   \smallskip\normalsize
+%   \ifstrequal{#2}{}{}{
+%   \textbf{\color{accent}#2}\par
+%   \smallskip}
+%   \ifstrequal{#3}{}{}{%
+%     {\small\makebox[0.5\linewidth][l]%
+%       {\BeginAccSupp{method=pdfstringdef,ActualText={\datename:}}\cvDateMarker\EndAccSupp{}%
+%       ~#3}%
+%     }}%
+%   \ifstrequal{#4}{}{}{%
+%     {\small\makebox[0.5\linewidth][l]%
+%       {\BeginAccSupp{method=pdfstringdef,ActualText={\locationname:}}\cvLocationMarker\EndAccSupp{}%
+%         ~#4}%
+%     }}\par
+%   \medskip\normalsize
+% }
+
+\newcommand{\cvevent}[4]{%
+  {\large\color{emphasis}#1\par}
+  \normalsize
+  \ifstrequal{#2}{}{}{
+  \textbf{\color{accent}#2}\par
+  }
+  \ifstrequal{#3}{}{}{{\small{\cvDateMarker~#3}}}
+  \ifstrequal{#4}{}{}{{\small{\faMapMarker#4}}}\par
+  \normalsize
+}
+
+% nao existia
+\newcommand{\cvsideevent}[4]{%
+  {\large\color{emphasis}#1\par}
+  \smallskip\normalsize
+  \ifstrequal{#2}{}{}{
+  \textbf{\color{accent}#2}\par
+  \smallskip}
+  \ifstrequal{#3}{}{}{{\small\makebox[0.5\linewidth][l]{\cvDateMarker~#3}}}%
+  \ifstrequal{#4}{}{}{{\small\newline\makebox[0.5\linewidth][l]{\cvLocationMarker#4}}}\par
+  \medskip\normalsize
+}
+
+% v1.7: adds accsupp for the icon as well
+% \newcommand{\cvachievement}[3]{%
+%   \begin{tabularx}{\linewidth}{@{}p{2em} @{\hspace{1ex}} >{\raggedright\arraybackslash}X@{}}
+%   \multirow{2}{*}{\Large\color{accent}\BeginAccSupp{method=escape,ActualText={#1: }}#1\EndAccSupp{}} & \bfseries\textcolor{emphasis}{#2}\\
+%   & #3
+%   \end{tabularx}%
+%   \smallskip
+% }
+
+\newcommand{\cvachievement}[3]{%
+  \begin{tabularx}{\linewidth}{@{}p{2em} @{\hspace{1ex}} >{\raggedright\arraybackslash}X@{}}
+  \multirow{2}{*}{\Large\color{accent}#1} & \bfseries\textcolor{emphasis}{#2}\\
+  & #3
+  \end{tabularx}%
+  \smallskip
+}
+
+% \newcommand{\cvtag}[1]{%
+%   \tikz[baseline]\node[anchor=base,draw=body!30,rounded corners,inner xsep=1ex,inner ysep =0.75ex,text height=1.5ex,text depth=.25ex]{#1};
+% }
+\newcommand{\cvtag}[1]{%
+  \tikz[baseline]\node[anchor=base,draw=body,rounded corners,inner xsep=1ex,inner ysep=0.75ex,text height=1.5ex,text depth=.25ex]{#1};
+  \vspace{0.05ex}
+}
+
+% v1.6: Use accsupp so that the actual numeric value is copied/pasted
+%       and also support 0.5, 1.5, 2.5, 3.5, 4.5
+% \newcommand{\cvskill}[2]{%
+%   \textcolor{emphasis}{\textbf{#1}}\hfill
+%   \BeginAccSupp{method=plain,ActualText={#2}}
+%   \foreach \x in {1,...,5}{%
+%     \ifdimequal{\x pt - #2 pt}{0.5pt}%
+%     {\clipbox*{0pt -0.25ex {.5\width} {\totalheight}}{\color{accent}\cvRatingMarker}%
+%      \clipbox*{{.5\width} -0.25ex {\width} {\totalheight}}{\color{body!30}\cvRatingMarker}}
+%     {\ifdimgreater{\x bp}{#2 bp}{\color{body!30}}{\color{accent}}\cvRatingMarker}%
+%   }\EndAccSupp{}\par%
+% }
+\newcommand{\cvskill}[1]{%
+  \textcolor{emphasis}{\textbf{#1}}\hfill
+}
+
+% \newcommand{\cvsection}[2][]{%
+%   \nointerlineskip\bigskip%  %% bugfix in v1.6.2
+%   \ifstrequal{#1}{}{}{\marginpar{\vspace*{\dimexpr1pt-\baselineskip}\raggedright\input{#1}}}%
+%   {\color{heading}\cvsectionfont\MakeUppercase{#2}}\\[-1ex]%
+%   {\color{headingrule}\rule{\linewidth}{2pt}\par}\medskip
+% }
+
+\newcommand{\cvsection}[2][]{%
+  \nointerlineskip\bigskip%  %% bugfix in v1.6.2
+  \ifstrequal{#1}{}{}{\marginpar{\vspace*{\dimexpr1pt-\baselineskip}\raggedright\input{#1}}}%
+  {\color{heading}\cvsectionfont\MakeUppercase{#2}}\\[-1ex]%
+  {\color{headingrule}\rule{\linewidth}{2pt}\par}
+}
+
+% \newcommand{\divider}{\textcolor{body!30}{\hdashrule{\linewidth}{0.6pt}{0.5ex}}\medskip}
+\newcommand{\divider}{\textcolor{body!30}{\hdashrule{\linewidth}{0.6pt}{0.5ex}}}
